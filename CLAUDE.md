@@ -35,6 +35,7 @@ scripts/game stop
 
 - It only touches the instance it started. `--attach` before a command uses whatever game listens on the port instead; that is usually the user's own session, so only use it when the user asks.
 - Wait on game state with `wait-until`, never with `sleep`.
+- `eval` code runs inside the engine's `GTK::Api::Kernel` module: there `Kernel` means that module (write `::Kernel.tick_count`), and methods defined with `def` cannot be called from later evals, so keep helpers in globals as lambdas.
 - A game can define a top-level `GameCli` module with `self.state` (a Hash added to `state`) and `self.setup(name)` (named starting points for `reset`). See README.md.
 
 ## Entry point
